@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="icon.ico">
+<title>الورشة — ورشة حمدي خالد</title>
+<style>
+  :root{
+    --bg:#07070a;
+    --panel:#0d0d12;
+    --panel-2:#111118;
+    --gold:#c9a227;
+    --gold-l:#f3e2a8;
+    --gold-d:#8a6d16;
+    --line:rgba(201,162,39,.22);
+    --line-strong:rgba(201,162,39,.45);
+    --txt:#ece7dc;
+    --txt-dim:#a49c8c;
+    --txt-mute:#6f695d;
+    --ok:#c9a227;
+    --warn:#d08b3a;
+    --off:#8d4b45;
+    --ref:#5b6069;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:
+      radial-gradient(1100px 520px at 78% -8%, rgba(201,162,39,.10), transparent 62%),
+      radial-gradient(760px 420px at 8% 104%, rgba(201,162,39,.06), transparent 65%),
+      var(--bg);
+    color:var(--txt);
+    font-family:"Segoe UI","Noto Sans Arabic","Tahoma","Arial",sans-serif;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background-image:linear-gradient(rgba(201,162,39,.035) 1px, transparent 1px),
+                     linear-gradient(90deg, rgba(201,162,39,.035) 1px, transparent 1px);
+    background-size:64px 64px;
+    mask-image:radial-gradient(circle at 50% 0%, #000 0%, transparent 78%);
+  }
+  .wrap{position:relative;z-index:1;max-width:1320px;margin:0 auto;padding:30px 30px 70px}
+
+  /* ===== header ===== */
+  header.top{display:flex;align-items:center;gap:20px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+  .seal{
+    width:66px;height:66px;flex:0 0 66px;border-radius:18px;display:grid;place-items:center;
+    background:linear-gradient(160deg,#15130c,#0a0a0d 62%);
+    border:1px solid var(--line-strong);
+    box-shadow:0 0 0 1px rgba(0,0,0,.6) inset, 0 14px 34px rgba(0,0,0,.6);
+    position:relative;overflow:hidden;
+  }
+  .seal::after{content:"";position:absolute;inset:-40%;background:linear-gradient(120deg,transparent 40%,rgba(243,226,168,.18) 50%,transparent 60%);transform:rotate(8deg)}
+  .seal span{font-size:30px;font-weight:800;background:linear-gradient(180deg,var(--gold-l),var(--gold) 60%,var(--gold-d));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .brand h1{font-size:32px;font-weight:800;letter-spacing:.5px;background:linear-gradient(180deg,#fff8e4,var(--gold-l) 42%,var(--gold) 92%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .brand p{font-size:13.5px;color:var(--txt-dim);margin-top:2px}
+  .top-meta{margin-inline-start:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+  .chip{
+    font-size:12px;padding:6px 13px;border-radius:999px;border:1px solid var(--line);
+    color:var(--gold-l);background:rgba(201,162,39,.06);white-space:nowrap
+  }
+  .chip.dim{color:var(--txt-dim);border-color:rgba(255,255,255,.08);background:rgba(255,255,255,.02)}
+
+  /* ===== summary strip ===== */
+  .summary{display:flex;align-items:center;gap:26px;flex-wrap:wrap;margin-top:22px;padding:16px 22px;border-radius:16px;
+    background:linear-gradient(180deg,rgba(201,162,39,.07),rgba(201,162,39,.02));border:1px solid var(--line)}
+  .summary .sm{display:flex;align-items:baseline;gap:9px}
+  .summary .k{font-size:24px;font-weight:800;background:linear-gradient(180deg,var(--gold-l),var(--gold) 70%,var(--gold-d));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .summary .v{font-size:12.5px;color:var(--txt-dim)}
+  .summary .sep{width:1px;height:24px;background:var(--line)}
+
+  /* ===== section titles ===== */
+  .sec-head{display:flex;align-items:flex-end;gap:14px;margin:38px 0 18px}
+  .sec-head h2{font-size:20px;font-weight:800;color:var(--gold-l);letter-spacing:.3px;display:flex;align-items:center;gap:10px}
+  .sec-head h2::before{content:"";width:7px;height:7px;transform:rotate(45deg);background:linear-gradient(180deg,var(--gold-l),var(--gold));box-shadow:0 0 10px rgba(201,162,39,.7)}
+  .sec-head .rule{flex:1;height:1px;background:linear-gradient(90deg,var(--line-strong),transparent)}
+  .sec-head .note{font-size:12.5px;color:var(--txt-mute);white-space:nowrap}
+
+  /* ===== task cards ===== */
+  .tasks{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  @media (max-width:1240px){.tasks{grid-template-columns:repeat(2,1fr)}}
+  .task{
+    position:relative;border-radius:20px;padding:26px 24px 22px;overflow:hidden;
+    background:linear-gradient(165deg,#12120f 0%,#0b0b0f 55%,#0a0a0e 100%);
+    border:1px solid var(--line);
+    box-shadow:0 20px 44px -28px #000;
+  }
+  .task::before{content:"";position:absolute;inset:0;border-radius:20px;padding:1px;background:linear-gradient(150deg,rgba(243,226,168,.35),transparent 40%,transparent 70%,rgba(201,162,39,.18));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+  .task .ico{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;font-size:20px;border:1px solid var(--line);background:rgba(201,162,39,.07);margin-bottom:14px}
+  .task h3{font-size:19px;font-weight:800;color:#f4efe3}
+  .task p{font-size:13.8px;color:#b6ad9c;margin-top:8px;min-height:46px}
+  .task .foot{display:flex;align-items:center;justify-content:space-between;margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.05)}
+  .task .foot .src{font-size:11.5px;color:var(--txt-mute);font-family:"Consolas",monospace;direction:ltr}
+  .btn{
+    font-family:inherit;font-size:13px;font-weight:700;padding:9px 18px;border-radius:11px;cursor:pointer;
+    color:#14110a;background:linear-gradient(180deg,var(--gold-l),var(--gold) 70%,#a5841d);
+    border:1px solid rgba(243,226,168,.5);box-shadow:0 8px 20px -10px rgba(201,162,39,.9);
+  }
+  .btn.ghost{background:transparent;color:var(--gold-l);border:1px solid var(--line-strong);box-shadow:none}
+  .btn[disabled]{opacity:.55;cursor:not-allowed;filter:saturate(.6)}
+
+  /* ===== filters ===== */
+  .filters{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+  .f{font-family:inherit;font-size:12.5px;padding:7px 15px;border-radius:999px;cursor:pointer;color:var(--txt-dim);background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.08)}
+  .f.on{color:#14110a;background:linear-gradient(180deg,var(--gold-l),var(--gold));border-color:rgba(243,226,168,.5);font-weight:700}
+  .f .n{opacity:.65;font-size:11px;margin-inline-start:5px}
+  .search{margin-inline-start:auto;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.08);border-radius:11px;padding:9px 14px;min-width:280px}
+  .search input{flex:1;background:none;border:none;outline:none;color:var(--txt);font-family:inherit;font-size:13px}
+  .search input::placeholder{color:var(--txt-mute)}
+
+  /* ===== tools grid ===== */
+  .tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(292px,1fr));gap:14px}
+  .tool{
+    position:relative;border-radius:16px;padding:18px 18px 16px;
+    background:linear-gradient(170deg,#12121a 0%,#0c0c12 60%,#0a0a0f 100%);
+    border:1px solid rgba(255,255,255,.075);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.045), 0 16px 34px -26px #000;
+    transition:border-color .18s ease, transform .18s ease;
+    display:flex;flex-direction:column;
+  }
+  .tool:hover{border-color:var(--line-strong);transform:translateY(-2px)}
+  .tool .row1{display:flex;align-items:flex-start;gap:10px}
+  .tool .num{font-family:"Consolas",monospace;font-size:11.5px;color:var(--gold-d);letter-spacing:1px;padding-top:3px}
+  .tool::after{content:attr(data-n);position:absolute;inset-inline-start:12px;bottom:2px;font-family:"Consolas",monospace;font-size:44px;font-weight:700;color:rgba(201,162,39,.05);pointer-events:none;line-height:1}
+  .tool .names{flex:1;min-width:0}
+  .tool .en{font-family:"Consolas",monospace;font-size:12px;color:var(--gold);direction:ltr;text-align:right;display:block;letter-spacing:.2px}
+  .tool .ar{font-size:15.5px;font-weight:800;color:#f2ede1;margin-top:1px}
+  .badge{font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap;border:1px solid transparent}
+  .b-ok{color:#1a1508;background:linear-gradient(180deg,var(--gold-l),var(--gold));border-color:rgba(243,226,168,.45)}
+  .b-warn{color:#f0c493;background:rgba(208,139,58,.10);border-color:rgba(208,139,58,.45)}
+  .b-off{color:#d99a94;background:rgba(141,75,69,.12);border-color:rgba(141,75,69,.45)}
+  .b-ref{color:#a9b0bb;background:rgba(91,96,105,.14);border-color:rgba(91,96,105,.45)}
+  .b-alt{color:#f7e6b4;background:rgba(201,162,39,.10);border-color:rgba(201,162,39,.55)}
+  .tool .desc{font-size:13.6px;color:#b6ad9c;margin-top:11px;flex:1}
+  .tool .verdict{
+    margin-top:12px;padding-top:11px;border-top:1px solid rgba(255,255,255,.05);
+    font-size:12.7px;color:#948d7d;display:flex;gap:7px;align-items:flex-start
+  }
+  .tool .verdict b{color:var(--gold-l);font-weight:700;white-space:nowrap}
+
+
+  /* ===== gear + settings ===== */
+  .gear{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:rgba(201,162,39,.06);color:var(--gold-l);font-size:16px;cursor:pointer;line-height:1}
+  .gear:hover{border-color:var(--line-strong)}
+  .panel{background:linear-gradient(170deg,#101017,#0b0b10);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:16px}
+  .panel h3{font-size:16.5px;color:#f4efe3;margin-bottom:4px}
+  .panel .hint{font-size:12.5px;color:var(--txt-mute);margin-bottom:14px}
+  label.lbl{display:block;font-size:12.5px;color:var(--txt-dim);margin:12px 0 6px}
+  input.f, textarea.f, select.f{width:100%;padding:10px 13px;border-radius:10px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.09);color:var(--txt);font-family:inherit;font-size:13.5px;outline:none}
+  input.f:focus, textarea.f:focus, select.f:focus{border-color:var(--line-strong)}
+  textarea.f{min-height:90px;resize:vertical;line-height:1.6}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+  .btn.sm{font-size:12.5px;padding:8px 14px}
+  .btn.line{background:transparent;color:var(--gold-l);border:1px solid var(--line-strong);box-shadow:none}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+  .taskhead{display:flex;align-items:center;gap:12px;margin:6px 0 18px}
+  .taskhead h2{font-size:22px;color:var(--gold-l);font-weight:800}
+  .back{font-family:inherit;font-size:12.5px;padding:7px 14px;border-radius:9px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.1);color:var(--txt-dim);cursor:pointer}
+  .prog{height:8px;border-radius:99px;background:rgba(255,255,255,.06);overflow:hidden;margin-top:14px}
+  .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold-d),var(--gold),var(--gold-l));transition:width .25s ease}
+  .logline{font-size:12.5px;color:var(--txt-mute);margin-top:8px;min-height:18px}
+  .res-row{display:flex;gap:10px;align-items:center;padding:9px 12px;border-radius:10px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.05);margin-bottom:7px;font-size:13px}
+  .res-row .u{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:ltr;text-align:left;font-family:Consolas,monospace;font-size:12px;color:var(--txt-dim)}
+  .score{font-weight:800;font-size:14px;padding:2px 10px;border-radius:8px}
+  .s-good{color:#1a1508;background:linear-gradient(180deg,var(--gold-l),var(--gold))}
+  .s-mid{color:#f0c493;background:rgba(208,139,58,.14);border:1px solid rgba(208,139,58,.4)}
+  .s-bad{color:#e6a29b;background:rgba(141,75,69,.16);border:1px solid rgba(141,75,69,.45)}
+  .issue{font-size:12.7px;padding:7px 11px;border-radius:9px;margin:6px 0;border:1px solid rgba(255,255,255,.06);background:rgba(255,255,255,.02)}
+  .issue.err{border-color:rgba(141,75,69,.45);background:rgba(141,75,69,.09)}
+  .issue.warn{border-color:rgba(208,139,58,.35);background:rgba(208,139,58,.07)}
+  .issue .d{color:var(--txt-mute);font-size:11.8px;margin-top:3px}
+  .kv{display:flex;gap:18px;flex-wrap:wrap;font-size:12.5px;color:var(--txt-dim);margin-top:10px}
+  .kv b{color:var(--gold-l)}
+
+  /* ===== footer ===== */
+  footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--txt-mute)}
+  footer .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold)}
+
+  @media (max-width:1040px){
+    .tasks{grid-template-columns:1fr}
+    .wrap{padding:22px 16px 60px}
+    header.top{flex-wrap:wrap;gap:14px;align-items:center}
+    .seal{order:1;width:56px;height:56px;flex:0 0 56px;border-radius:15px}
+    .seal svg{width:34px;height:34px}
+    .brand{order:2;flex:1 1 0;min-width:0}
+    .brand h1{font-size:26px;line-height:1.25}
+    .brand p{font-size:12.5px;line-height:1.5}
+    .top-meta{order:3;width:100%;justify-content:flex-start;margin-top:2px}
+    .summary{gap:16px 20px;padding:14px 16px}
+    .summary .k{font-size:21px}
+    .sec-head{flex-wrap:wrap;align-items:center;gap:10px;margin:28px 0 14px}
+    .sec-head h2{white-space:nowrap;font-size:18px}
+    .sec-head .rule{flex:1;min-width:30px}
+    .sec-head .note{order:4;width:100%;white-space:normal;font-size:12px}
+    .task{padding:20px 18px 18px}
+    .task h3{font-size:17.5px}
+    .task p{min-height:0;font-size:13.4px}
+    .filters{gap:8px}
+    .f{font-size:12px;padding:7px 12px}
+    .search{margin-inline-start:0;width:100%;min-width:0}
+    .tools{grid-template-columns:1fr;gap:12px}
+    .tool{padding:16px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="seal">
+      <svg viewBox="0 0 64 64" width="40" height="40" aria-hidden="true">
+        <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#f7ecc4"/><stop offset=".55" stop-color="#d9b545"/><stop offset="1" stop-color="#8a6d16"/>
+        </linearGradient></defs>
+        <g fill="none" stroke="url(#g1)" stroke-width="2.1" stroke-linejoin="round">
+          <rect x="14" y="14" width="36" height="36"/>
+          <rect x="14" y="14" width="36" height="36" transform="rotate(45 32 32)"/>
+        </g>
+        <circle cx="32" cy="32" r="4.4" fill="url(#g1)"/>
+      </svg>
+    </div>
+    <div class="brand">
+      <h1>الورشة</h1>
+      <p>ورشة حمدي خالد — كل الأدوات في نافذة واحدة</p>
+    </div>
+    <div class="top-meta">
+      <span class="chip">٢٠ أداة</span>
+      <span class="chip dim">مجاني بالكامل</span>
+      <span class="chip dim">يشتغل بدون إنترنت في الأساس</span>
+      <button class="gear" id="btn-settings" title="الإعدادات">⚙</button>
+    </div>
+  </header>
+
+
+  <main id="view-home">
+  <div class="summary">
+    <div class="sm"><span class="k" id="s-ok">0</span><span class="v">شغالة في الورشة</span></div>
+    <div class="sep"></div>
+    <div class="sm"><span class="k" id="s-alt">0</span><span class="v">بديل شغال</span></div>
+    <div class="sep"></div>
+    <div class="sm"><span class="k" id="s-ref">0</span><span class="v">مراجع نتعلّم منها</span></div>
+    <div class="sep"></div>
+    <div class="sm"><span class="k" id="s-no">0</span><span class="v">مش بينفع على جهازك</span></div>
+  </div>
+
+  <div class="sec-head">
+    <h2>مهام الورشة</h2>
+    <div class="rule"></div>
+    <span class="note">بتشتغل على رواياتك ومواقعك</span>
+  </div>
+
+  <div class="tasks">
+    <div class="task">
+      <div class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#d9b545" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M19 18v3H6.5A2.5 2.5 0 0 1 4 18.5"/><path d="M8 7h7M8 10.5h5"/></svg></div>
+      <h3>فهرس الروايات</h3>
+      <p>تاخد رواية وتطلّع منها الشخصيات والأماكن والأحداث، وكل عنصر مكتوب جنبه رقم الفصل اللي جت منه.</p>
+      <div class="foot"><span class="src">langextract</span><button class="btn" data-open="index">ابدأ</button></div>
+    </div>
+    <div class="task">
+      <div class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#d9b545" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></div>
+      <h3>فحص الموقع</h3>
+      <p>تفتح صفحات موقعك واحدة واحدة وتقولك إيه اللي مكسور أو ناقص: روابط ميتة، صور بدون وصف، وسوم ناقصة، صفحات تقيلة.</p>
+      <div class="foot"><span class="src">chrome-devtools-mcp</span><button class="btn" data-open="site">ابدأ</button></div>
+    </div>
+    <div class="task">
+      <div class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#d9b545" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.2-2.9 7.6-7 9-4.1-1.4-7-4.8-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+      <h3>فحص الأمان</h3>
+      <p>تدوّر على أسرار مكتوبة بالغلط في كود موقعك، وملفات حساسة، وروابط غير آمنة، وشهادة الموقع.</p>
+      <div class="foot"><span class="src">mantis</span><button class="btn" data-open="security">ابدأ</button></div>
+    </div>
+    <div class="task">
+      <div class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#d9b545" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H8l-4 3v-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14.5h4"/></svg></div>
+      <h3>اسأل Gemini</h3>
+      <p>تسأل سؤال مباشر، ولو حبيت تلزق فصل من روايتك وتسأل عنه. بمفتاحك المجاني.</p>
+      <div class="foot"><span class="src">gemini-api-cli</span><button class="btn" data-open="ask">ابدأ</button></div>
+    </div>
+  </div>
+
+  <div class="sec-head">
+    <h2>الأدوات العشرين</h2>
+    <div class="rule"></div>
+    <span class="note">كل أداة وحالتها بصراحة — من غير زراير بتكدب</span>
+  </div>
+
+  <div class="filters" id="filters">
+    <button class="f on" data-f="all">الكل <span class="n">20</span></button>
+    <button class="f" data-f="ok">شغالة <span class="n" id="c-ok">0</span></button>
+    <button class="f" data-f="alt">بديل شغال <span class="n" id="c-alt">0</span></button>
+    <button class="f" data-f="ref">مراجع <span class="n" id="c-ref">0</span></button>
+    <button class="f" data-f="no">مش بينفع <span class="n" id="c-no">0</span></button>
+    <div class="search"><span style="color:var(--txt-mute);font-size:13px">⌕</span><input id="q" placeholder="دوّر على أداة…"></div>
+  </div>
+
+  <div class="tools" id="tools"></div>
+
+  </main>
+
+  <main id="view-task" hidden></main>
+
+  <footer>
+    <span class="dot"></span>
+    <span>الورشة — نسخة ٠.١</span>
+    <span>·</span>
+    <span>مفيش اشتراك ولا رصيد ولا تنزيلات كبيرة</span>
+  </footer>
+</div>
+
+<script>
+const TOOLS = [
+  {n:1, en:"gemini-cli", ar:"جيميني من الطرفية", st:"ok",
+   desc:"وكيل مفتوح المصدر بيوصّل Gemini لسطر الأوامر.",
+   why:"الورشة بتكلم Gemini بنفسها من غير أي تنزيل — شوف «اسأل Gemini»."},
+  {n:2, en:"gemini-api-cli", ar:"أداة Gemini API", st:"ok",
+   desc:"أداة سطر أوامر تجريبية للتعامل مع Gemini API.",
+   why:"نفس الشغل جوه الورشة بمفتاحك المجاني، من غير تنزيل."},
+  {n:3, en:"cookbook", ar:"كتاب أمثلة جيميني", st:"ref",
+   desc:"أمثلة وشروحات رسمية لاستخدام Gemini API.",
+   why:"أمثلة مكتوبة للمبرمجين — بتتقرأ، مفيش حاجة تتشغّل."},
+  {n:4, en:"gemini-skills", ar:"مهارات جيميني", st:"ref",
+   desc:"مجموعة مهارات للتعامل مع Gemini API والـSDK.",
+   why:"ورق تعليمات للوكلاء — مش برنامج."},
+  {n:5, en:"adk-python", ar:"عدّة بناء الوكلاء", st:"no",
+   desc:"حزمة جوجل الرسمية لبناء الوكلاء وتقييمهم ببايثون.",
+   why:"محتاج بايثون ٣.١١ وتثبيت حزم — إطار للمبرمجين مش برنامج جاهز."},
+  {n:6, en:"adk-recipes", ar:"وصفات الوكلاء", st:"ref",
+   desc:"أنماط ووصفات جاهزة لبناء الوكلاء.",
+   why:"أمثلة كود تتقرا — مش حاجة تشتغل."},
+  {n:7, en:"agents-cli", ar:"أداة بناء الوكلاء", st:"no",
+   desc:"أداة تعلّم مساعدات البرمجة إزاي تبني وكلاء وتنشرهم.",
+   why:"محتاج بايثون وNode وuv، والنشر على Google Cloud بحساب وفلوس."},
+  {n:8, en:"agent-starter-pack", ar:"قوالب وكلاء جاهزة", st:"no",
+   desc:"قوالب وكلاء للإنتاج فيها اختبار ومراقبة.",
+   why:"غلاف حوالين agents-cli — نفس المتطلبات بالظبط."},
+  {n:9, en:"agent-skills", ar:"مهارات المهندس", st:"ref",
+   desc:"مهارات هندسية من إيدي عثمان لمساعدات البرمجة.",
+   why:"أنا بستخدمها وأنا ببني برامجك — مش حاجة تشغّلها إنت."},
+  {n:10, en:"google/skills", ar:"مهارات منتجات جوجل", st:"ref",
+   desc:"مهارات مرتبطة بمنتجات وتقنيات جوجل.",
+   why:"مهارات عن Google Cloud — مالكش لازمة فيها."},
+  {n:11, en:"stitch-skills", ar:"مهارات التصميم", st:"no",
+   desc:"مهارات تصميم واجهات على خادم Stitch من Google Labs.",
+   why:"Stitch مجاني بس إنجليزي فقط ومحتاج مفتاح ووكيل — مش مناسب لتصميم عربي."},
+  {n:12, en:"elephant-goldfish-model", ar:"الفيل والسمكة الذهبية", st:"no",
+   desc:"بلجن لتصميم البرمجيات ومراجعتها بالوكلاء.",
+   why:"بيتثبت جوه وكيل برمجة — أنا أستخدمه، مش أنت."},
+  {n:13, en:"ax", ar:"منفّذ الوكلاء", st:"no",
+   desc:"بيئة جوجل لتشغيل وتنسيق الوكلاء.",
+   why:"محتاج Kubernetes (سيرفر كامل) — مستحيل على لابتوب ٨ جيجا."},
+  {n:14, en:"A2A", ar:"بروتوكول تواصل الوكلاء", st:"ref",
+   desc:"بروتوكول مفتوح بيخلّي الوكلاء يتكلموا مع بعض.",
+   why:"معيار تقني للتواصل بين الوكلاء — مفيش حاجة تتشغّل."},
+  {n:15, en:"agentmesh", ar:"شبكة الوكلاء", st:"no",
+   desc:"شبكة خاصة للوكلاء بيتشاركوا فيها الأدوات.",
+   why:"شبكة سيرفرات بمزوّد هوية — مش لجهاز واحد."},
+  {n:16, en:"genkit", ar:"إطار تطبيقات الوكلاء", st:"no",
+   desc:"إطار مفتوح لبناء تطبيقات بالوكلاء.",
+   why:"إطار للمبرمجين بـNode ومفتاح ونشر على السحابة."},
+  {n:17, en:"chrome-devtools-mcp", ar:"عدسة المتصفح", st:"ok",
+   desc:"بيدي الوكلاء أدوات Chrome DevTools: سرعة، أخطاء، صور.",
+   why:"شغال: مهمة «فحص الموقع» بتعمل نفس الفحص على صفحاتك."},
+  {n:18, en:"mcp-toolbox", ar:"صندوق قواعد البيانات", st:"no",
+   desc:"خادم MCP لربط الوكلاء بقواعد البيانات.",
+   why:"بيربط الوكلاء بقواعد بيانات — ماعندكش قاعدة بيانات."},
+  {n:19, en:"langextract", ar:"مستخرج المعلومات", st:"ok",
+   desc:"بيطلّع معلومات مرتبة من نص طويل، وكل معلومة جنبها مصدرها.",
+   why:"شغال: قلب مهمة «فهرس الروايات»."},
+  {n:20, en:"mantis", ar:"أداة الثغرات", st:"alt",
+   desc:"مجموعة أدوات تساعد الوكلاء يلاقوا ثغرات أمنية ويصلّحوها.",
+   why:"لينكس بس وبيفحص كود مش موقع. اللي بيدوّره بنعمله في «فحص الأمان» — بس مش بنفس العمق."}
+];
+
+const LABEL = {ok:"شغال في الورشة", alt:"بديل شغال", ref:"مرجع", no:"مش بينفع"};
+const grid = document.getElementById('tools');
+const counts = {ok:0, alt:0, ref:0, no:0};
+TOOLS.forEach(t=>counts[t.st]++);
+['ok','alt','ref','no'].forEach(k=>{
+  const a=document.getElementById('c-'+k), b=document.getElementById('s-'+k);
+  if(a) a.textContent=counts[k]; if(b) b.textContent=counts[k];
+});
+
+function render(filter, q){
+  q = (q||"").trim().toLowerCase();
+  grid.innerHTML = "";
+  TOOLS.filter(t=>{
+    const okF = filter==='all' || t.st===filter;
+    const okQ = !q || (t.en+" "+t.ar+" "+t.desc+" "+t.why).toLowerCase().includes(q);
+    return okF && okQ;
+  }).forEach(t=>{
+    const el = document.createElement('article');
+    el.className = 'tool'; el.dataset.n = String(t.n).padStart(2,'0');
+    el.innerHTML = `
+      <div class="row1">
+        <span class="num">${String(t.n).padStart(2,'0')}</span>
+        <div class="names"><span class="en">${t.en}</span><span class="ar">${t.ar}</span></div>
+        <span class="badge b-${t.st}">${LABEL[t.st]}</span>
+      </div>
+      <p class="desc">${t.desc}</p>
+      <div class="verdict"><b>الوضع:</b><span>${t.why}</span></div>`;
+    grid.appendChild(el);
+  });
+}
+
+render('all','');
+
+document.getElementById('filters').addEventListener('click', e=>{
+  const b = e.target.closest('.f'); if(!b) return;
+  document.querySelectorAll('.f').forEach(x=>x.classList.toggle('on', x===b));
+  render(b.dataset.f, document.getElementById('q').value);
+});
+document.getElementById('q').addEventListener('input', e=>{
+  const on = document.querySelector('.f.on').dataset.f;
+  render(on, e.target.value);
+});
+</script>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

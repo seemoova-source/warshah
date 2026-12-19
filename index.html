@@ -64,6 +64,17 @@
   }
   .chip.dim{color:var(--txt-dim);border-color:rgba(255,255,255,.08);background:rgba(255,255,255,.02)}
 
+  /* ===== عن البرنامج ===== */
+  .about-name{font-size:34px;font-weight:800;letter-spacing:.5px;line-height:1.3;margin-bottom:2px;
+    background:linear-gradient(180deg,#fff8e4,var(--gold-l) 42%,var(--gold) 92%);
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .about-credit{font-size:17px;font-weight:700;color:var(--gold-l);line-height:1.7;
+    white-space:normal;overflow:visible;text-overflow:clip;margin:0 0 6px}
+  .about-sub{font-size:13px;color:var(--txt-dim);margin-bottom:18px}
+  .about-row{display:flex;gap:12px;align-items:baseline;font-size:14px;color:var(--txt-dim);padding:8px 0;border-bottom:1px dashed rgba(255,255,255,.06)}
+  .about-row:last-child{border-bottom:0}
+  .about-row b{color:var(--txt);font-weight:600;min-width:132px;flex:0 0 132px}
+
   /* ===== summary strip ===== */
   .summary{display:flex;align-items:center;gap:26px;flex-wrap:wrap;margin-top:22px;padding:16px 22px;border-radius:16px;
     background:linear-gradient(180deg,rgba(201,162,39,.07),rgba(201,162,39,.02));border:1px solid var(--line)}
@@ -230,6 +241,7 @@
       <span class="chip">٢٠ أداة</span>
       <span class="chip dim">مجاني بالكامل</span>
       <span class="chip dim">يشتغل بدون إنترنت في الأساس</span>
+      <button class="chip" id="btn-about">عن البرنامج</button>
       <button class="gear" id="btn-settings" title="الإعدادات">⚙</button>
     </div>
   </header>
@@ -302,7 +314,7 @@
 
   <footer>
     <span class="dot"></span>
-    <span>الورشة — نسخة ٠.٢</span>
+    <span>الورشة — نسخة ٠.٣</span>
     <span>·</span>
     <span>مفيش اشتراك ولا رصيد ولا تنزيلات كبيرة</span>
   </footer>

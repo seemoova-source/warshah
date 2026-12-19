@@ -504,6 +504,28 @@
     };
   }
 
+  /* ================= عن البرنامج ================= */
+  function openAbout() {
+    var rows = [
+      ['النسخة', '٠.٣'],
+      ['بيعمل إيه', 'أربع مهام على رواياتك ومواقعك: فهرس الروايات، فحص الموقع، فحص الأمان، واسأل Gemini.'],
+      ['بيشتغل إزاي', 'تفتح «الورشة.bat» في نافذة مستقلة (كروم أو إيدج). مفيش تثبيت ولا تعديل على النظام.'],
+      ['الخصوصية', 'المفتاح بيتخزن على جهازك بس، ومفيش أي إرسال لحد غير لخدمة Gemini اللي إنت بتستخدمها.'],
+      ['التكلفة', 'مجاني بالكامل. مفيش اشتراك ولا رصيد ولا تنزيلات كبيرة.'],
+      ['مين عمله', 'حمدي خالد.']
+    ];
+    showTask(
+      taskHeader('عن البرنامج') +
+      '<div class="panel">' +
+      '<div class="about-name">الورشة</div>' +
+      '<div class="about-credit">فكرة وإنشاء وتصميم: حمدي خالد</div>' +
+      '<div class="about-sub">ورشة عربية خفيفة على ويندوز</div>' +
+      rows.map(function (r) { return '<div class="about-row"><b>' + esc(r[0]) + '</b><span>' + esc(r[1]) + '</span></div>'; }).join('') +
+      '</div>'
+    );
+    wireBack();
+  }
+
   /* ================= التوجيه ================= */
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-open]');
@@ -516,6 +538,8 @@
   });
   var gear = document.getElementById('btn-settings');
   if (gear) gear.onclick = openSettings;
+  var about = document.getElementById('btn-about');
+  if (about) about.onclick = openAbout;
 
-  window.WorkshopUI = { openIndex: openIndex, openAsk: openAsk, openSite: openSite, openSecurity: openSecurity, openSettings: openSettings, showHome: showHome, settings: function () { return settings; } };
+  window.WorkshopUI = { openIndex: openIndex, openAsk: openAsk, openSite: openSite, openSecurity: openSecurity, openSettings: openSettings, openAbout: openAbout, showHome: showHome, settings: function () { return settings; } };
 })();

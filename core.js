@@ -181,6 +181,17 @@
       url, ok: true, status: res.status, score,
       issues, stats,
       linkResults: results,
+      discovered: internal,
+      missing: {
+        title: !title,
+        desc: !desc,
+        lang: !htmlLang || !/^ar/i.test(htmlLang),
+        dir: !htmlDir || htmlDir.toLowerCase() !== 'rtl',
+        og: !ogTitle && !ogImage,
+        h1: h1.length === 0,
+        imgAlt: noAlt.length > 0,
+        viewport: !viewport
+      },
       meta: { title, desc, htmlLang, htmlDir, ogTitle, ogImage }
     };
   }
@@ -224,6 +235,109 @@
       if (u && u.startsWith(origin) && !/\.(png|jpg|jpeg|webp|svg|pdf|zip|apk|mp3|mp4)$/i.test(u)) out.add(u);
     });
     return Array.from(out);
+  }
+
+/* ===================== فحص الموقع كله ===================== */
+
+  async function auditWholeSite(baseUrl, options = {}) {
+    const onProgress = options.onProgress || (() => {});
+    const maxPages = options.maxPages || 40;
+    const maxLinksToCheck = options.maxLinksToCheck || 80;
+    const origin = new URL(baseUrl).origin;
+    const skip = /\.(png|jpe?g|webp|gif|svg|pdf|zip|apk|mp3|mp4|ico|woff2?|ttf|eot)$/i;
+
+    const seen = new Set();
+    const queue = [];
+    const push = (u) => {
+      if (!u) return;
+      u = String(u).split('#')[0];
+      if (!/^https?:/i.test(u)) return;
+      if (!u.startsWith(origin)) return;
+      if (skip.test(u)) return;
+      if (seen.has(u)) return;
+      seen.add(u);
+      queue.push(u);
+    };
+
+    let seed = [];
+    try { seed = await sitemapUrls(baseUrl); } catch (e) { seed = []; }
+    (options.seeds || []).forEach((u) => seed.push(u));
+    seed.forEach(push);
+    push(baseUrl);
+    const seededFromSitemap = seed.length;
+
+    const pages = [];
+    while (queue.length && pages.length < maxPages) {
+      const url = queue.shift();
+      onProgress({ phase: 'page', index: pages.length, total: Math.min(maxPages, pages.length + queue.length), url });
+      const r = await auditPage(url, { maxLinks: 0 });
+      pages.push(r);
+      (r.discovered || []).forEach(push);
+      await T(options.gap || 120);
+    }
+
+    // فحص اللينكات اللي مش صفحات متفحوصة
+    const auditedUrls = new Set(pages.filter((p) => p.ok).map((p) => p.url));
+    const toCheck = Array.from(seen).filter((u) => !auditedUrls.has(u)).slice(0, maxLinksToCheck);
+    onProgress({ phase: 'links', total: toCheck.length });
+    const linkChecks = await pool(toCheck, (u) => checkLink(u, 15000), 5);
+    const broken = linkChecks.filter((r) => !r.ok);
+
+    // تجميع التقرير
+    const okPages = pages.filter((p) => p.ok);
+    const slow = okPages.slice().sort((a, b) => (b.stats.ms || 0) - (a.stats.ms || 0)).slice(0, 8);
+    const heavy = okPages.slice().sort((a, b) => (b.stats.bytes || 0) - (a.stats.bytes || 0)).slice(0, 8);
+    const totalBytes = okPages.reduce((a, p) => a + (p.stats.bytes || 0), 0);
+    const avgMs = okPages.length ? Math.round(okPages.reduce((a, p) => a + (p.stats.ms || 0), 0) / okPages.length) : 0;
+
+    const missingTags = [];
+    okPages.forEach((p) => {
+      const m = p.missing || {};
+      const gaps = [];
+      if (m.title) gaps.push('title');
+      if (m.desc) gaps.push('meta description');
+      if (m.lang) gaps.push('lang=ar');
+      if (m.dir) gaps.push('dir=rtl');
+      if (m.og) gaps.push('og tags');
+      if (m.h1) gaps.push('h1');
+      if (m.imgAlt) gaps.push('alt للصور');
+      if (m.viewport) gaps.push('viewport');
+      if (gaps.length) missingTags.push({ url: p.url, gaps });
+    });
+
+    const perPage = okPages.map((p) => ({
+      url: p.url,
+      score: p.score,
+      ms: p.stats.ms || 0,
+      kb: Math.round((p.stats.bytes || 0) / 1024),
+      issues: p.issues.length,
+      title: p.stats.title || ''
+    })).sort((a, b) => a.score - b.score);
+
+    const avg = okPages.length ? Math.round(okPages.reduce((a, p) => a + p.score, 0) / okPages.length) : 0;
+    const counts = { error: 0, warn: 0, info: 0 };
+    pages.forEach((p) => p.issues.forEach((i) => counts[i.severity]++));
+
+    return {
+      baseUrl,
+      created: new Date().toISOString(),
+      summary: {
+        pages: pages.length,
+        okPages: okPages.length,
+        failedPages: pages.length - okPages.length,
+        fromSitemap: seededFromSitemap,
+        linksChecked: linkChecks.length,
+        brokenLinks: broken.length,
+        avgScore: avg,
+        avgMs,
+        totalKb: Math.round(totalBytes / 1024),
+        ...counts
+      },
+      pages: perPage,
+      slow, heavy, broken,
+      missingTags,
+      raw: pages
+    };
   }
 
 /* ===================== فهرس الروايات (Gemini) ===================== */
@@ -608,5 +722,5 @@ render();
 </script></body></html>`;
   }
 
-  global.Workshop = { auditPage, auditSite, sitemapUrls, splitChapters, indexNovel, pickModel, mergeIndex, buildIndexHtml, ollamaModels, ollamaExtract, geminiAsk, SEV };
+  global.Workshop = { auditPage, auditSite, auditWholeSite, sitemapUrls, splitChapters, indexNovel, pickModel, mergeIndex, buildIndexHtml, ollamaModels, ollamaExtract, geminiAsk, SEV };
 })(window);
